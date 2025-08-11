@@ -3,6 +3,7 @@ import { useQuery } from '@tanstack/react-query';
 import DataTable from '@/components/DataTable';
 import AddRecordButton from '@/components/AddRecordButton';
 import CollectionForm from '@/components/CollectionForm';
+import CreateTableForm from '@/components/CreateTableForm';
 import { ColumnDef } from '@tanstack/react-table';
 
 type Field = {
@@ -69,9 +70,14 @@ export default function CollectionsPage() {
             Manage dynamic collections and their custom fields
           </p>
         </div>
-        <AddRecordButton label="Collection">
-          <CollectionForm onClose={() => {}} />
-        </AddRecordButton>
+        <div className="flex gap-3">
+          <AddRecordButton label="Collection">
+            <CollectionForm onClose={() => {}} />
+          </AddRecordButton>
+          <AddRecordButton label="Table">
+            <CreateTableForm onClose={() => {}} />
+          </AddRecordButton>
+        </div>
       </div>
       <DataTable data={data} columns={columns} />
     </div>

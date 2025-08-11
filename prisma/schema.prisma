@@ -95,6 +95,7 @@ enum FieldType {
   NUMBER
   BOOLEAN
   DATE
+  CURRENCY
 }
 
 model Record {

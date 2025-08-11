@@ -1,9 +1,9 @@
 'use client';
-import { useState } from 'react';
+import { useState, cloneElement, ReactElement } from 'react';
 
 interface AddRecordButtonProps {
   label: string;
-  children: React.ReactNode;
+  children: ReactElement<{ onClose: () => void }>;
 }
 
 export default function AddRecordButton({
@@ -11,6 +11,13 @@ export default function AddRecordButton({
   children,
 }: AddRecordButtonProps) {
   const [isOpen, setIsOpen] = useState(false);
+
+  const handleClose = () => {
+    setIsOpen(false);
+  };
+
+  // Clone the children and pass the onClose function
+  const childrenWithProps = cloneElement(children, { onClose: handleClose });
 
   return (
     <>
@@ -28,13 +35,13 @@ export default function AddRecordButton({
             <div className="flex justify-between items-center mb-4">
               <h2 className="text-xl font-semibold">Add New {label}</h2>
               <button
-                onClick={() => setIsOpen(false)}
+                onClick={handleClose}
                 className="text-gray-500 hover:text-gray-700 text-2xl leading-none"
               >
                 ×
               </button>
             </div>
-            {children}
+            {childrenWithProps}
           </div>
         </div>
       )}

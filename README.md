@@ -1,12 +1,16 @@
 # Next.js Tables - Data Management System
 
-A modern, full-stack data management application built with Next.js 15, Prisma, PostgreSQL, and React Query. This project provides a comprehensive interface for managing customers, products, orders, employees, and dynamic collections.
+A modern, full-stack data management application built with Next.js 15, Prisma, PostgreSQL, and React Query. This project provides a comprehensive interface for managing customers, products, orders, employees, and dynamic collections with advanced search, filtering, and column management capabilities.
 
 ## 🚀 Features
 
-- **Data Tables**: Interactive tables for all entities with sorting and filtering
+- **Data Tables**: Interactive tables for all entities with advanced sorting, filtering, and column visibility controls
 - **Add New Records**: Modal forms for creating new entries in each table
 - **Real-time Updates**: Automatic data refresh after adding new records
+- **Advanced Search & Filtering**: Global search, column-specific filters, and smart data discovery
+- **Column Management**: Show/hide columns dynamically for better data focus
+- **Master Table View**: Unified view of all data across all collections
+- **Dynamic Table Creation**: Create custom tables with custom fields on the fly
 - **Responsive Design**: Mobile-friendly interface with modern UI components
 - **Type Safety**: Full TypeScript support throughout the application
 - **Database Integration**: PostgreSQL database with Prisma ORM
@@ -24,23 +28,28 @@ next-tables/
 │   │   │   ├── orders/        # Order API endpoints
 │   │   │   ├── order-items/   # Order item API endpoints
 │   │   │   ├── employees/     # Employee API endpoints
-│   │   │   └── collections/   # Collection API endpoints
+│   │   │   ├── collections/   # Collection API endpoints
+│   │   │   └── fields/        # Field API endpoints
 │   │   ├── customers/         # Customers page
 │   │   ├── products/          # Products page
 │   │   ├── orders/            # Orders page
 │   │   ├── order-items/       # Order items page
 │   │   ├── employees/         # Employees page
 │   │   ├── collections/       # Collections page
+│   │   ├── master-table/      # Master Table page
 │   │   ├── layout.tsx         # Root layout with navigation
 │   │   ├── page.tsx           # Dashboard home page
 │   │   └── providers.tsx      # React Query provider
 │   ├── components/             # Reusable UI components
-│   │   ├── DataTable.tsx      # Main data table component
+│   │   ├── DataTable.tsx      # Enhanced data table with search/filter/columns
+│   │   ├── MasterTable.tsx    # Unified view of all collections
 │   │   ├── AddRecordButton.tsx # Button for adding new records
 │   │   ├── CustomerForm.tsx   # Customer creation form
 │   │   ├── ProductForm.tsx    # Product creation form
 │   │   ├── EmployeeForm.tsx   # Employee creation form
-│   │   └── CollectionForm.tsx # Collection creation form
+│   │   ├── CollectionForm.tsx # Collection creation form
+│   │   ├── CreateTableForm.tsx # Dynamic table creation form
+│   │   └── Navigation.tsx     # Navigation component with Create Table button
 │   └── lib/                   # Utility libraries
 │       └── prisma.ts          # Prisma client configuration
 ├── prisma/                     # Database schema and migrations
@@ -78,7 +87,7 @@ The application uses a relational database with the following main entities:
 - **State Management**: React Query (TanStack Query)
 - **Database**: PostgreSQL with Prisma ORM
 - **Forms**: React Hook Form with Zod validation
-- **Tables**: TanStack Table (React Table v8)
+- **Tables**: TanStack Table (React Table v8) with advanced features
 - **Development**: ESLint, Prettier
 
 ## 🚀 Getting Started
@@ -124,6 +133,7 @@ The application uses a relational database with the following main entities:
    ```
 
 5. **Start the development server**
+
    ```bash
    npm run dev
    ```
@@ -143,6 +153,7 @@ The application features a top navigation bar with links to all major sections:
 - **Order Items**: Manage order line items
 - **Employees**: Staff management
 - **Collections**: Dynamic data collections
+- **Master Table**: Unified view of all data across collections
 
 ### Adding New Records
 
@@ -153,14 +164,49 @@ Each table includes a green "Add New" button that opens a modal form:
 3. **Submit the form** - data is automatically saved
 4. **Table refreshes** to show the new record
 
+### Creating Custom Tables
+
+Use the "Create New Table" button in the top navigation:
+
+1. **Click "Create New Table"** (green button in top navigation)
+2. **Define table structure** with name and display label
+3. **Add custom fields** with types and constraints
+4. **Configure field properties** (required, unique)
+5. **Submit to create** your new dynamic table
+
+### Advanced Table Features
+
+#### Search & Filtering
+
+- **Global Search**: Search across all columns with a single input
+- **Column Filters**: Individual search boxes for each column
+- **Real-time Results**: See filtered record counts update as you type
+- **Smart Filtering**: Automatic filtering based on your search terms
+
+#### Column Management
+
+- **Column Visibility**: Show/hide columns using the "Columns" dropdown
+- **Quick Actions**: "Show All" or "Hide All" columns with one click
+- **Persistent State**: Your column preferences are remembered
+- **Responsive Design**: Better mobile experience by hiding less important columns
+
+#### Sorting & Navigation
+
+- **Clickable Headers**: Click column headers to sort (↑↓↕ indicators)
+- **Multi-column Sorting**: Sort by multiple columns
+- **Visual Feedback**: Hover effects and sort direction indicators
+
 ### Data Tables
 
 All tables feature:
 
-- **Sortable columns**: Click column headers to sort
-- **Responsive design**: Works on all screen sizes
-- **Real-time updates**: Data refreshes automatically
-- **Clean formatting**: Prices, dates, and status fields are properly formatted
+- **Advanced search capabilities** across all data
+- **Column-specific filtering** for targeted data discovery
+- **Dynamic column visibility** for better data focus
+- **Sortable columns** with visual indicators
+- **Responsive design** that works on all screen sizes
+- **Real-time updates** with automatic data refresh
+- **Clean formatting** for prices, dates, and status fields
 
 ## 🔧 API Endpoints
 
@@ -196,25 +242,42 @@ The application provides RESTful API endpoints for all entities:
 - `GET /api/collections` - Retrieve all collections with field/record counts
 - `POST /api/collections` - Create a new collection
 
+### Fields
+
+- `GET /api/fields` - Retrieve all fields with collection information
+- `POST /api/fields` - Create a new field for a collection
+
 ## 🎨 UI Components
 
 ### DataTable
 
-A reusable table component built with TanStack Table that provides:
+An enhanced table component built with TanStack Table that provides:
 
-- Responsive design
-- Sortable columns
-- Custom cell renderers
-- Consistent styling
+- **Advanced search and filtering** across all columns
+- **Column visibility controls** with show/hide functionality
+- **Responsive design** for all screen sizes
+- **Sortable columns** with visual indicators
+- **Custom cell renderers** for specialized data display
+- **Real-time filtering** with record count updates
+
+### MasterTable
+
+A unified data view component that:
+
+- **Displays all collections** in one comprehensive table
+- **Cross-collection search** and filtering capabilities
+- **Collection badges** to identify data sources
+- **Statistics dashboard** showing data metrics
+- **Smart data aggregation** from multiple sources
 
 ### AddRecordButton
 
 A modal button component that:
 
-- Shows a green "Add New" button
-- Opens a modal overlay
-- Accepts any form component as children
-- Handles open/close state
+- **Shows a green "Add New" button** for each entity type
+- **Opens a modal overlay** with the appropriate form
+- **Accepts any form component** as children
+- **Handles open/close state** with proper cleanup
 
 ### Form Components
 
@@ -224,16 +287,25 @@ Each entity has a dedicated form component:
 - **ProductForm**: SKU, name, description, price, status
 - **EmployeeForm**: First/last name, email, role, status
 - **CollectionForm**: Name and display label
+- **CreateTableForm**: Dynamic table creation with custom fields
+
+### Dynamic Field Types
+
+When creating custom tables, you can define fields with these types:
+
+- **STRING**: Text fields (e.g., names, descriptions, titles)
+- **NUMBER**: Numeric fields (e.g., quantities, scores, measurements)
+- **BOOLEAN**: Yes/No fields (e.g., active status, flags)
+- **DATE**: Date fields (e.g., creation dates, due dates)
+- **CURRENCY**: Monetary fields (e.g., prices, costs, budgets)
 
 ## 🔄 Data Flow
 
-1. **User clicks "Add New" button**
-2. **Modal opens with form**
-3. **User fills out form and submits**
-4. **Form data sent to API endpoint**
-5. **API creates record in database**
-6. **React Query invalidates cache**
-7. **Table automatically refreshes with new data**
+1. **User interacts** with search, filters, or column controls
+2. **Data updates** in real-time based on user input
+3. **Tables refresh** automatically to show filtered results
+4. **Column visibility** changes are applied immediately
+5. **State persists** across user interactions
 
 ## 🚀 Deployment
 
@@ -294,9 +366,16 @@ npx prisma generate
    - Verify all dependencies are installed
 
 3. **API Errors**
+
    - Check browser console for error messages
    - Verify API routes are properly configured
    - Check database schema matches API expectations
+
+4. **Search/Filter Issues**
+
+   - Ensure data is properly loaded
+   - Check column definitions in table components
+   - Verify React Query cache is working correctly
 
 ## 🤝 Contributing
 
